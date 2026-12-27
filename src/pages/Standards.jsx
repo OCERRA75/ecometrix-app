@@ -332,8 +332,8 @@ export default function Standards() {
             <span className="text-brand-400 font-semibold text-sm">EcoMetriX</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Link to="/csrd" className="btn-ghost text-sm py-1.5 px-3">{t('csrd.badge')}</Link>
-            <Link to="/sbti" className="btn-ghost text-sm py-1.5 px-3">SBTi Calculator</Link>
+            <Link to="/csrd" className="btn-ghost text-sm py-1.5 px-3 hidden sm:inline-flex">{t('csrd.badge')}</Link>
+            <Link to="/sbti" className="btn-ghost text-sm py-1.5 px-3 hidden sm:inline-flex">SBTi Calculator</Link>
             <Link to="/diagnostico" className="btn-primary text-sm py-1.5 px-3">{t('landing.ctaPrimary')}</Link>
           </div>
         </div>
@@ -348,7 +348,7 @@ export default function Standards() {
         </div>
 
         {/* Nuevos M17 highlight */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {[
             { logo: '🎯', nombre: 'SBTi v2', desc: 'Calculador de objetivos 1.5°C con baseline de tu diagnóstico', link: '/sbti', color: 'green' },
             { logo: '🏦', nombre: 'CDP Climate', desc: 'Prepara tus respuestas para el cuestionario CDP de inversores', link: null, color: 'teal' },
@@ -357,7 +357,7 @@ export default function Standards() {
             <div key={item.nombre} className={`card border-2 ${item.color === 'green' ? 'border-green-200 bg-green-50' : item.color === 'teal' ? 'border-teal-200 bg-teal-50' : 'border-indigo-200 bg-indigo-50'}`}>
               <div className="flex items-start gap-3">
                 <span className="text-2xl">{item.logo}</span>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="font-bold text-text-primary text-sm">{item.nombre}</span>
                     <span className="bg-brand-300 text-white text-xs px-1.5 py-0.5 rounded-full">Nuevo</span>

@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         // Skill recommendation: Plus Jakarta Sans — Friendly SaaS
-        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        sans: ['Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'sans-serif'],
       },
       colors: {
         // EcoMetriX brand palette (base: GHG green + clean neutrals)

@@ -114,7 +114,7 @@ function Navbar({ scrolled }) {
             {t('landing.nav.cta')} <IconArrow />
           </a>
         </div>
-        <button onClick={() => setOpen(!open)} className={`md:hidden ${scrolled ? 'text-text-primary' : 'text-white'}`}>
+        <button onClick={() => setOpen(!open)} aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} className={`md:hidden p-2 -mr-2 ${scrolled ? 'text-text-primary' : 'text-white'}`}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5">
             <path d={open ? "M18 6L6 18M6 6l12 12" : "M3 12h18M3 6h18M3 18h18"} strokeLinecap="round" strokeLinejoin="round"/>
           </svg>

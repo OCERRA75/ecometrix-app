@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /reporte/
+Disallow: /auth/
+
+Sitemap: https://www.ecometrix.app/sitemap.xml
