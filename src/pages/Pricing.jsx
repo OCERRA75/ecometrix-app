@@ -10,7 +10,7 @@ const PLANES = [
     precioMes: 79000,
     periodo: '/mes',
     descripcion: 'Para PyMEs que quieren medir y certificar su huella.',
-    color: 'border-zinc-700',
+    color: 'border-border',
     badge: null,
     features: [
       'Diagnósticos ilimitados',
@@ -28,7 +28,7 @@ const PLANES = [
     precioMes: 199000,
     periodo: '/mes',
     descripcion: 'Para empresas que quieren reducir emisiones activamente.',
-    color: 'border-emerald-500',
+    color: 'border-brand-300',
     badge: 'Más popular',
     features: [
       'Todo lo del Básico',
@@ -46,7 +46,7 @@ const PLANES = [
     precioMes: 499000,
     periodo: '/mes',
     descripcion: 'Para grupos empresariales y grandes organizaciones.',
-    color: 'border-zinc-700',
+    color: 'border-border',
     badge: null,
     features: [
       'Todo lo del Pro',
@@ -98,12 +98,12 @@ function formatCOP(value) {
 }
 
 const IconCheck = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="w-4 h-4 text-emerald-400 flex-shrink-0">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="w-4 h-4 text-brand-400 flex-shrink-0">
     <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
 )
 const IconX = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-zinc-600 flex-shrink-0">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-text-muted flex-shrink-0">
     <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round"/>
   </svg>
 )
@@ -127,16 +127,16 @@ const IconWhatsApp = () => (
 function BillingToggle({ anual, setAnual }) {
   return (
     <div className="flex items-center justify-center gap-3 mb-10">
-      <span className={`text-sm font-medium transition-colors ${!anual ? 'text-white' : 'text-zinc-500'}`}>Mensual</span>
+      <span className={`text-sm font-medium transition-colors ${!anual ? 'text-text-primary' : 'text-text-secondary'}`}>Mensual</span>
       <button
         onClick={() => setAnual(!anual)}
-        className={`relative w-12 h-6 rounded-full transition-colors ${anual ? 'bg-emerald-500' : 'bg-zinc-700'}`}
+        className={`relative w-12 h-6 rounded-full transition-colors ${anual ? 'bg-brand-300' : 'bg-zinc-300'}`}
       >
         <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${anual ? 'translate-x-6' : 'translate-x-0'}`} />
       </button>
-      <span className={`text-sm font-medium transition-colors ${anual ? 'text-white' : 'text-zinc-500'}`}>
+      <span className={`text-sm font-medium transition-colors ${anual ? 'text-text-primary' : 'text-text-secondary'}`}>
         Anual
-        <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold">−20%</span>
+        <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-brand-50 text-brand-400 text-xs font-semibold">−20%</span>
       </span>
     </div>
   )
@@ -145,17 +145,17 @@ function BillingToggle({ anual, setAnual }) {
 function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="border border-zinc-800 rounded-xl overflow-hidden">
+    <div className="border border-border rounded-xl overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-zinc-800/50 transition-colors"
+        className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-surface-tertiary transition-colors"
       >
-        <span className="text-sm font-medium text-white pr-4">{q}</span>
+        <span className="text-sm font-medium text-text-primary pr-4">{q}</span>
         <IconChevron open={open} />
       </button>
       {open && (
         <div className="px-5 pb-4">
-          <p className="text-sm text-zinc-400 leading-relaxed">{a}</p>
+          <p className="text-sm text-text-secondary leading-relaxed">{a}</p>
         </div>
       )}
     </div>
@@ -248,16 +248,16 @@ export default function Pricing() {
   const esSuperadmin = role === 'superadmin'
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
-      <header className="border-b border-zinc-800 px-6 h-14 flex items-center justify-between">
+    <div className="min-h-screen bg-surface-secondary text-text-primary">
+      <header className="bg-white border-b border-border px-6 h-14 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-7 h-7 rounded-lg bg-brand-300 flex items-center justify-center text-white">
             <IconLeaf />
           </div>
           <span className="font-semibold text-sm">EcoMetriX</span>
         </Link>
-        <Link to="/dashboard" className="text-sm text-zinc-400 hover:text-white transition-colors">
-          ← Dashboard
+        <Link to={user ? '/dashboard' : '/'} className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+          {user ? '← Dashboard' : '← Volver al inicio'}
         </Link>
       </header>
 
@@ -265,25 +265,25 @@ export default function Pricing() {
 
         {/* Superadmin badge */}
         {esSuperadmin && (
-          <div className="mb-6 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-center">
-            <p className="text-emerald-400 font-semibold">⚡ Cuenta superadmin — acceso Enterprise sin restricciones</p>
+          <div className="mb-6 bg-brand-50 border border-brand-100 rounded-2xl p-4 text-center">
+            <p className="text-brand-400 font-semibold">⚡ Cuenta superadmin — acceso Enterprise sin restricciones</p>
           </div>
         )}
 
         {/* Banner pago exitoso */}
         {pagoExitoso && (
-          <div className="mb-8 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-center">
-            <p className="text-emerald-400 font-semibold">✓ Pago procesado correctamente</p>
-            <p className="text-zinc-400 text-sm mt-1">Tu plan se activará en los próximos minutos. Revisa tu correo.</p>
-            <Link to="/dashboard" className="inline-block mt-3 text-sm text-emerald-400 hover:underline">
+          <div className="mb-8 bg-brand-50 border border-brand-100 rounded-2xl p-4 text-center">
+            <p className="text-brand-400 font-semibold">✓ Pago procesado correctamente</p>
+            <p className="text-text-secondary text-sm mt-1">Tu plan se activará en los próximos minutos. Revisa tu correo.</p>
+            <Link to="/dashboard" className="inline-block mt-3 text-sm text-brand-400 hover:underline">
               Ir al Dashboard →
             </Link>
           </div>
         )}
 
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold mb-3 text-white">Planes EcoMetriX</h1>
-          <p className="text-zinc-400 max-w-lg mx-auto">
+          <h1 className="text-3xl font-bold mb-3 text-text-primary">Planes EcoMetriX</h1>
+          <p className="text-text-secondary max-w-lg mx-auto">
             Elige el plan que mejor se adapta a tu empresa. Todos incluyen diagnóstico gratuito para empezar.
           </p>
         </div>
@@ -304,28 +304,28 @@ export default function Pricing() {
 
             return (
               <div key={plan.id} id={`plan-${plan.id}`}
-                className={`relative bg-zinc-900 border-2 rounded-2xl p-6 flex flex-col ${plan.color} ${esPro ? 'shadow-[0_0_30px_rgba(16,185,129,0.12)]' : ''} ${esPreseleccionado ? 'ring-2 ring-emerald-400 ring-offset-2 ring-offset-zinc-950' : ''}`}>
+                className={`relative bg-white border-2 rounded-2xl p-6 flex flex-col ${plan.color} ${esPro ? 'shadow-card-hover' : ''} ${esPreseleccionado ? 'ring-2 ring-brand-300 ring-offset-2 ring-offset-surface-secondary' : ''}`}>
 
                 {plan.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="bg-emerald-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                    <span className="bg-brand-300 text-white text-xs font-semibold px-3 py-1 rounded-full">
                       {plan.badge}
                     </span>
                   </div>
                 )}
 
                 <div className="mb-5">
-                  <h2 className="text-lg font-bold mb-1 text-white">{plan.nombre}</h2>
-                  <p className="text-zinc-500 text-xs mb-4">{plan.descripcion}</p>
+                  <h2 className="text-lg font-bold mb-1 text-text-primary">{plan.nombre}</h2>
+                  <p className="text-text-secondary text-sm mb-4">{plan.descripcion}</p>
                   <div className="flex items-baseline gap-2">
                     <span className="text-3xl font-bold">{formatCOP(precioFinal)}</span>
-                    <span className="text-zinc-500 text-sm">{anual ? '/año' : '/mes'}</span>
+                    <span className="text-text-secondary text-sm">{anual ? '/año' : '/mes'}</span>
                   </div>
                   {anual && (
-                    <p className="text-xs text-zinc-600 mt-1 line-through">{formatCOP(precioOriginal)}/año</p>
+                    <p className="text-sm text-text-muted mt-1 line-through">{formatCOP(precioOriginal)}/año</p>
                   )}
                   {anual && (
-                    <p className="text-xs text-emerald-400 mt-0.5">Ahorras {formatCOP(precioOriginal - precioFinal)}/año</p>
+                    <p className="text-sm text-brand-400 font-medium mt-0.5">Ahorras {formatCOP(precioOriginal - precioFinal)}/año</p>
                   )}
                 </div>
 
@@ -333,37 +333,37 @@ export default function Pricing() {
                   {plan.features.map((f, i) => (
                     <div key={i} className="flex items-start gap-2">
                       <IconCheck />
-                      <span className="text-sm text-zinc-300">{f}</span>
+                      <span className="text-sm text-text-primary">{f}</span>
                     </div>
                   ))}
                   {plan.no.map((f, i) => (
                     <div key={i} className="flex items-start gap-2">
                       <IconX />
-                      <span className="text-sm text-zinc-600">{f}</span>
+                      <span className="text-sm text-text-muted">{f}</span>
                     </div>
                   ))}
                 </div>
 
                 {esActual ? (
                   <div className="space-y-2">
-                    <div className="w-full py-2.5 rounded-xl text-center text-sm bg-emerald-500/20 text-emerald-400 font-medium border border-emerald-500/30">
+                    <div className="w-full py-2.5 rounded-xl text-center text-sm bg-brand-50 text-brand-400 font-medium border border-brand-100">
                       ✓ Plan activo
                     </div>
                     {venceEn && !esSuperadmin && plan.id === planActual && (
-                      <p className="text-xs text-zinc-500 text-center">
+                      <p className="text-xs text-text-secondary text-center">
                         {diasRestantes > 0 ? `Activo hasta el ${new Date(venceEn).toLocaleDateString('es-CO')}` : 'Tu plan venció — renuévalo para conservarlo'}
                       </p>
                     )}
                     {porVencer && !esEnterprise && (
                       <button onClick={() => handlePagar(plan)}
                         disabled={loading === plan.id || loadingAuth}
-                        className="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-white hover:bg-emerald-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        className="w-full py-2.5 rounded-xl text-sm font-semibold bg-brand-300 text-white hover:bg-brand-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                         {loading === plan.id ? 'Procesando...' : `Renovar ${plan.nombre}`}
                       </button>
                     )}
                   </div>
                 ) : esSuperadmin ? (
-                  <div className="w-full py-2.5 rounded-xl text-center text-sm bg-zinc-800 text-zinc-500 border border-zinc-700">
+                  <div className="w-full py-2.5 rounded-xl text-center text-sm bg-surface-tertiary text-text-secondary border border-border">
                     Superadmin — sin pago
                   </div>
                 ) : esEnterprise ? (
@@ -371,7 +371,7 @@ export default function Pricing() {
                     href="https://wa.me/573028588838?text=Hola%2C%20me%20interesa%20el%20plan%20Enterprise%20de%20EcoMetriX"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700"
+                    className="w-full py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-white text-text-primary hover:bg-surface-tertiary border border-border"
                   >
                     <IconWhatsApp />
                     Contactar ventas
@@ -381,8 +381,8 @@ export default function Pricing() {
                     disabled={loading === plan.id || loadingAuth}
                     className={`w-full py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                       esPro
-                        ? 'bg-emerald-500 text-white hover:bg-emerald-400'
-                        : 'bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700'
+                        ? 'bg-brand-300 text-white hover:bg-brand-400'
+                        : 'bg-white text-text-primary hover:bg-surface-tertiary border border-border'
                     }`}>
                     {loadingAuth ? 'Cargando...' : loading === plan.id ? 'Procesando...' : `Activar ${plan.nombre}`}
                   </button>
@@ -393,19 +393,19 @@ export default function Pricing() {
         </div>
 
         {/* Tabla de accesos */}
-        <div className="mt-12 bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-          <h3 className="font-semibold text-white mb-4 text-center">¿Qué incluye cada plan?</h3>
+        <div className="mt-12 bg-white border border-border rounded-2xl p-6">
+          <h3 className="font-semibold text-text-primary mb-4 text-center">¿Qué incluye cada plan?</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-zinc-800">
-                  <th className="text-left text-zinc-400 font-medium pb-3 pr-4">Función</th>
-                  <th className="text-center text-zinc-400 font-medium pb-3 px-3">Básico</th>
-                  <th className="text-center text-emerald-400 font-medium pb-3 px-3">Pro</th>
-                  <th className="text-center text-zinc-400 font-medium pb-3 px-3">Enterprise</th>
+                <tr className="border-b border-border">
+                  <th className="text-left text-text-secondary font-medium pb-3 pr-4">Función</th>
+                  <th className="text-center text-text-secondary font-medium pb-3 px-3">Básico</th>
+                  <th className="text-center text-brand-400 font-medium pb-3 px-3">Pro</th>
+                  <th className="text-center text-text-secondary font-medium pb-3 px-3">Enterprise</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800">
+              <tbody className="divide-y divide-border">
                 {[
                   { label: 'Diagnósticos ilimitados',      basico: true,  pro: true,  ent: true },
                   { label: 'Reporte PDF + Certificado',    basico: true,  pro: true,  ent: true },
@@ -418,10 +418,10 @@ export default function Pricing() {
                   { label: 'Factura electrónica',    basico: false, pro: false, ent: true },
                 ].map(row => (
                   <tr key={row.label}>
-                    <td className="py-2.5 pr-4 text-zinc-300">{row.label}</td>
-                    <td className="py-2.5 px-3 text-center">{row.basico ? <span className="text-emerald-400">✓</span> : <span className="text-zinc-700">—</span>}</td>
-                    <td className="py-2.5 px-3 text-center">{row.pro    ? <span className="text-emerald-400">✓</span> : <span className="text-zinc-700">—</span>}</td>
-                    <td className="py-2.5 px-3 text-center">{row.ent    ? <span className="text-emerald-400">✓</span> : <span className="text-zinc-700">—</span>}</td>
+                    <td className="py-2.5 pr-4 text-text-primary">{row.label}</td>
+                    <td className="py-2.5 px-3 text-center">{row.basico ? <span className="text-brand-400">✓</span> : <span className="text-text-muted">—</span>}</td>
+                    <td className="py-2.5 px-3 text-center">{row.pro    ? <span className="text-brand-400">✓</span> : <span className="text-text-muted">—</span>}</td>
+                    <td className="py-2.5 px-3 text-center">{row.ent    ? <span className="text-brand-400">✓</span> : <span className="text-text-muted">—</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -431,7 +431,7 @@ export default function Pricing() {
 
         {/* FAQ */}
         <div className="mt-12">
-          <h3 className="font-semibold text-white mb-6 text-center text-xl">Preguntas frecuentes</h3>
+          <h3 className="font-semibold text-text-primary mb-6 text-center text-xl">Preguntas frecuentes</h3>
           <div className="space-y-3 max-w-2xl mx-auto">
             {FAQ_PRECIOS.map((item) => (
               <FAQItem key={item.q} {...item} />
@@ -439,7 +439,7 @@ export default function Pricing() {
           </div>
         </div>
 
-        <p className="text-center text-zinc-600 text-xs mt-10">
+        <p className="text-center text-text-secondary text-sm mt-10">
           Pagos procesados de forma segura por Wompi · Acepta tarjetas, PSE y más · Pago por periodo, sin renovación automática
         </p>
       </div>

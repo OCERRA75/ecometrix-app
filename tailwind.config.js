@@ -51,8 +51,8 @@ export default {
         modal: '0 20px 60px rgba(0,0,0,0.12)',
       },
       fontSize: {
-        xs:   ['11px', { lineHeight: '1.5' }],
-        sm:   ['13px', { lineHeight: '1.6' }],
+        xs:   ['12px', { lineHeight: '1.5' }],
+        sm:   ['14px', { lineHeight: '1.6' }],
         base: ['15px', { lineHeight: '1.7' }],
         lg:   ['17px', { lineHeight: '1.6' }],
         xl:   ['20px', { lineHeight: '1.4' }],
