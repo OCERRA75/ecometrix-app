@@ -631,18 +631,18 @@ export default function Dashboard360() {
   return (
     <div className="min-h-screen bg-surface-secondary">
       {/* Header */}
-      <header className="bg-white border-b border-border sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      <header className="bg-white border-b border-border md:sticky md:top-0 z-40">
+        <div className="max-w-6xl mx-auto px-6 py-2 min-h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <Link to="/" className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-brand-300 flex items-center justify-center"><IconLeaf /></div>
             <span className="text-brand-400 font-semibold text-sm">EcoMetriX</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <Link to={`/reporte/${data.id}`} className="btn-ghost text-sm py-1.5 px-3">← Reporte</Link>
-            <Link to="/plan" className="btn-secondary text-sm py-1.5 px-3">📅 Plan de reducción</Link>
-            <Link to="/csrd" className="btn-secondary text-sm py-1.5 px-3">🇪🇺 CSRD</Link>
-            <Link to="/exportar-erp" className="btn-secondary text-sm py-1.5 px-3">📤 Exportar a ERP</Link>
-            <Link to="/diagnostico" className="btn-primary text-sm py-1.5 px-3">Nuevo diagnóstico</Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to={`/reporte/${data.id}`} className="btn-ghost text-sm py-1.5 px-3 whitespace-nowrap">← Reporte</Link>
+            <Link to="/plan" className="btn-secondary text-sm py-1.5 px-3 whitespace-nowrap">📅 Plan de reducción</Link>
+            <Link to="/csrd" className="btn-secondary text-sm py-1.5 px-3 whitespace-nowrap">🇪🇺 CSRD</Link>
+            <Link to="/exportar-erp" className="btn-secondary text-sm py-1.5 px-3 whitespace-nowrap">📤 Exportar a ERP</Link>
+            <Link to="/diagnostico" className="btn-primary text-sm py-1.5 px-3 whitespace-nowrap">Nuevo diagnóstico</Link>
           </div>
         </div>
       </header>

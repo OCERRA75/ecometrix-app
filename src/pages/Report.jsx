@@ -649,25 +649,25 @@ export default function Report() {
   return (
     <div className="min-h-screen bg-surface-secondary">
       {/* Header */}
-      <header className="bg-white border-b border-border sticky top-0 z-40">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <header className="bg-white border-b border-border md:sticky md:top-0 z-40">
+        <div className="max-w-5xl mx-auto px-6 py-2 min-h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <Link to="/" className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-brand-300 flex items-center justify-center"><IconLeaf /></div>
             <span className="text-brand-400 font-semibold text-sm">EcoMetriX</span>
           </Link>
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-text-muted hidden sm:block">{t('report.title')} — {empresa.nombre}</span>
-            <button onClick={generatePDF} disabled={pdfLoading} className="btn-secondary text-sm py-1.5 px-3 flex items-center gap-1.5 disabled:opacity-50">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-text-muted hidden xl:block max-w-[16rem] truncate">{t('report.title')} — {empresa.nombre}</span>
+            <button onClick={generatePDF} disabled={pdfLoading} className="btn-secondary text-sm py-1.5 px-3 whitespace-nowrap flex items-center gap-1.5 disabled:opacity-50">
               {pdfLoading ? <span className="w-3.5 h-3.5 border-2 border-current/30 border-t-current rounded-full animate-spin" /> : <IconDownload />}
               {pdfLoading ? 'Generando...' : t('report.downloadPDF')}
             </button>
-            <button onClick={generateAuditPDF} disabled={auditPdfLoading} className="btn-secondary text-sm py-1.5 px-3 flex items-center gap-1.5 disabled:opacity-50" title="Documento técnico para verificador externo (ICONTEC, SGS, etc.)">
+            <button onClick={generateAuditPDF} disabled={auditPdfLoading} className="btn-secondary text-sm py-1.5 px-3 whitespace-nowrap flex items-center gap-1.5 disabled:opacity-50" title="Documento técnico para verificador externo (ICONTEC, SGS, etc.)">
               {auditPdfLoading ? <span className="w-3.5 h-3.5 border-2 border-current/30 border-t-current rounded-full animate-spin" /> : <IconDownload />}
               {auditPdfLoading ? 'Generando...' : 'Exportar para auditor'}
             </button>
-            <Link to="/dashboard" className="btn-secondary text-sm py-1.5 px-3">{t('report.dashboard360')}</Link>
-            <Link to="/csrd" className="btn-secondary text-sm py-1.5 px-3">🇪🇺 CSRD</Link>
-            <Link to="/diagnostico" className="btn-primary text-sm py-1.5 px-3">{t('report.newDiagnosis')}</Link>
+            <Link to="/dashboard" className="btn-secondary text-sm py-1.5 px-3 whitespace-nowrap">{t('report.dashboard360')}</Link>
+            <Link to="/csrd" className="btn-secondary text-sm py-1.5 px-3 whitespace-nowrap">🇪🇺 CSRD</Link>
+            <Link to="/diagnostico" className="btn-primary text-sm py-1.5 px-3 whitespace-nowrap">{t('report.newDiagnosis')}</Link>
           </div>
         </div>
       </header>
