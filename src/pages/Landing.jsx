@@ -771,6 +771,42 @@ function Footer() {
   )
 }
 
+function ProductPreview() {
+  const { t } = useTranslation()
+  const [tab, setTab] = useState('dash')
+  const items = {
+    dash:   { label: t('landing.preview.tabDash'),   src: '/capturas/dashboard.webp',   alt: t('landing.preview.altDash'),   w: 1400, h: 526 },
+    report: { label: t('landing.preview.tabReport'), src: '/capturas/reporte.webp',     alt: t('landing.preview.altReport'), w: 1400, h: 418 },
+    cert:   { label: t('landing.preview.tabCert'),   src: '/capturas/certificado.webp', alt: t('landing.preview.altCert'),   w: 1400, h: 679 },
+  }
+  const cur = items[tab]
+  return (
+    <section id="producto" className="py-20 bg-surface-secondary">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-2xl mx-auto text-center mb-10">
+          <span className="badge-green mb-4 inline-block">{t('landing.preview.badge')}</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">{t('landing.preview.title')}</h2>
+        </div>
+        <div role="tablist" className="flex justify-center gap-2 mb-6 flex-wrap">
+          {Object.entries(items).map(([k, v]) => (
+            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === k ? 'bg-brand-300 text-white' : 'bg-white text-text-secondary border border-border hover:bg-surface-tertiary'}`}>
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <div className="bg-white rounded-2xl border border-border shadow-modal overflow-hidden">
+          <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border bg-surface-tertiary" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-border-strong" /><span className="w-2.5 h-2.5 rounded-full bg-border-strong" /><span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
+          </div>
+          <img src={cur.src} alt={cur.alt} width={cur.w} height={cur.h} loading="lazy" className="w-full h-auto block" />
+        </div>
+        <p className="text-center text-sm text-text-secondary mt-4">{t('landing.preview.caption')}</p>
+      </div>
+    </section>
+  )
+}
+
 export default function Landing() {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -785,6 +821,7 @@ export default function Landing() {
       <StatsBar />
       <Problem />
       <HowItWorks />
+      <ProductPreview />
       <Standards />
       <Benefits />
       <SocialProof />
